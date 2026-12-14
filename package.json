@@ -1,8 +1,8 @@
 {
   "name": "meme-companion",
   "displayName": "Meme Companion",
-  "description": "Local meme reactions for coding agents, floating in VS Code or animated in iTerm2.",
-  "version": "0.1.0",
+  "description": "Local meme reactions for coding agents, floating or in a VS Code sidebar, and animated in iTerm2.",
+  "version": "0.2.0",
   "publisher": "aishwaryapalta27",
   "license": "MIT",
   "author": "Aishwarya Palta",
@@ -19,12 +19,19 @@
       { "command": "memeCompanion.toggle", "title": "Meme Companion: Show / Hide" },
       { "command": "memeCompanion.preview", "title": "Meme Companion: Preview a Reaction" },
       { "command": "memeCompanion.import", "title": "Meme Companion: Import GIF for a Scenario" },
+      { "command": "memeCompanion.chooseDisplay", "title": "Meme Companion: Choose Display" },
       { "command": "memeCompanion.settings", "title": "Meme Companion: Settings" }
     ],
+    "views": {
+      "explorer": [
+        { "type": "webview", "id": "memeCompanion.sidebar", "name": "Meme Companion", "icon": "$(smiley)", "when": "config.memeCompanion.display == sidebar", "initialSize": 1 }
+      ]
+    },
     "configuration": {
       "title": "Meme Companion",
       "properties": {
-        "memeCompanion.height": { "type": "number", "default": 110, "minimum": 40, "maximum": 260, "description": "Floating GIF height in pixels." },
+        "memeCompanion.display": { "type": "string", "enum": ["editor", "sidebar"], "enumDescriptions": ["Float beside the cursor in a visible text editor (default).", "Show in the Meme Companion view under Explorer. Hiding the view hides the GIF."], "default": "editor", "scope": "window", "description": "Choose where meme reactions appear. The same GIF library is used by both displays." },
+        "memeCompanion.height": { "type": "number", "default": 110, "minimum": 40, "maximum": 260, "description": "GIF height in pixels. Sidebar images shrink to fit the available space." },
         "memeCompanion.opacity": { "type": "number", "default": 0.9, "minimum": 0.2, "maximum": 1 },
         "memeCompanion.position": { "type": "string", "enum": ["cursor", "top"], "default": "cursor", "description": "Float near the cursor, or near the first visible line." },
         "memeCompanion.longWaitSeconds": { "type": "number", "default": 60, "minimum": 5, "maximum": 3600 },

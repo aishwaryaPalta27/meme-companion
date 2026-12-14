@@ -7,7 +7,7 @@ Runs locally, with no runtime dependencies, telemetry, cloud account, or model
 calls. Bring your own GIFs. Code is MIT licensed; third-party artwork is not
 bundled or covered by that license.
 
-**Early preview (0.1.0).** The VS Code floating view uses experimental decoration
+**Early preview (0.2.0).** The VS Code floating view uses experimental decoration
 positioning. iTerm2 supports actual animated GIFs; other terminals get a readable
 text display. This is not a desktop overlay.
 
@@ -64,7 +64,7 @@ Build the local VSIX (Python 3 required only for packaging):
 
 ```sh
 python3 scripts/package.py
-code --install-extension dist/meme-companion-0.1.0.vsix
+code --install-extension dist/meme-companion-0.2.0.vsix
 ```
 
 Open a code file. The GIF appears beside the cursor even when the sidebar is
@@ -73,12 +73,32 @@ closed. Commands in the Command Palette:
 - **Meme Companion: Show / Hide** (also available from the status bar)
 - **Meme Companion: Preview a Reaction**
 - **Meme Companion: Import GIF for a Scenario**
+- **Meme Companion: Choose Display**
 - **Meme Companion: Settings**
 
-Change height, opacity, cursor/top position, reaction duration, and long-wait
-threshold in Settings. The view stays in text editors; it does not float over
-chat webviews or terminals and hides when no text editor is visible. The GIF
-does not intercept clicks. Positioning may change with VS Code updates.
+### Choose your display
+
+Run **Meme Companion: Choose Display**, or change **Meme Companion: Display**
+in Settings. Each user can choose either mode:
+
+| Display | Behavior |
+| --- | --- |
+| `editor` (default) | Floats beside the cursor in a visible text editor. Keeps working when the sidebar is hidden. |
+| `sidebar` | Appears in a **Meme Companion** section under Explorer. Works without an open code file. Hiding or collapsing the view hides the GIF. |
+
+The command saves a user preference, or updates the workspace preference if
+that workspace already overrides it. Both modes share all nine reactions and
+the same custom GIF library. Only the selected display renders the companion.
+VS Code lets you resize and rearrange sidebar sections; the exact order and
+height depend on your saved layout. Sidebar mode is not a whole-window overlay.
+If its section is collapsed, click the **Meme Companion** heading to expand it.
+
+Change height, opacity, reaction duration, and long-wait threshold in Settings.
+The cursor/top position option applies to the floating mode. That mode stays
+inside text editors, does not float over chat webviews or terminals, and hides
+when no text editor is visible. Its GIF does not intercept clicks. Floating
+positioning may change with VS Code updates. Sidebar mode uses the standard
+Webview View API and runs no webview scripts.
 
 By default, a VS Code window accepts only events whose working directory is
 inside one of its open local workspace folders. Remote SSH/container event

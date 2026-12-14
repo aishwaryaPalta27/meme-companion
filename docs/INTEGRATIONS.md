@@ -6,7 +6,7 @@ flowchart LR
   C[Other tool: emit command] --> B
   B --> D[Bounded local event directory]
   D --> E[Per-session reaction engine]
-  E --> F[VS Code editor decoration]
+  E --> F[Selected VS Code display: editor or sidebar]
   E --> G[iTerm2 GIF or terminal text view]
 ```
 
@@ -66,7 +66,15 @@ These are heuristics and are marked inferred. They never trigger `passed`.
 
 - VS Code: active/last visible text editor, GIF decoration. The CSS positioning
   technique is experimental; it does not modify application files or inject a
-  script into VS Code. No text editor means no floating picture.
+  script into VS Code. No text editor means no floating picture. This is the
+  default `memeCompanion.display = editor` mode.
+- VS Code sidebar: optional `memeCompanion.display = sidebar`, rendered in the
+  Explorer's Meme Companion Webview View. Works without a text editor, but is
+  hidden when its view is hidden or collapsed. Local GIF access is restricted
+  to the current asset's directory; webview scripts and network connections are
+  disabled. The HTML updates only when the reaction or display settings change,
+  so polling does not continuously restart animation. Both displays use the
+  same reaction engine and GIF library.
 - iTerm2: inline-image escape protocol in a dedicated watch pane; native GIF
   playback. No external converters are required.
 - Other terminals: text fallback. Do not force an image protocol unless the
@@ -77,6 +85,8 @@ These are heuristics and are marked inferred. They never trigger `passed`.
 Unit tests cover concurrent sessions, stale and duplicate events, completion
 versus check outcomes, local privacy, malformed input, workspace isolation,
 hook preservation/removal, GIF validation, and redirected terminal output.
-The Extension Development Host test activates the extension and previews all
-nine scenarios through real VS Code APIs. Visual animation and lifecycle hook
+The Extension Development Host test activates the extension, previews all
+nine scenarios in both displays, verifies switching removes the editor overlay,
+and checks sidebar show/hide and operation without a code editor. Run it with
+all nine GIFs imported into an isolated `MEME_COMPANION_HOME`. Visual animation and lifecycle hook
 delivery are separate checks; a passing core test does not prove either.
