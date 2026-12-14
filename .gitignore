@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.vsix
+*.gif
+*.webp
+*.apng
+*.png
+.DS_Store
+.test-data/
+coverage/

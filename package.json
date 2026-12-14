@@ -1,0 +1,36 @@
+{
+  "name": "meme-companion",
+  "displayName": "Meme Companion",
+  "description": "Local meme reactions for coding agents, floating in VS Code or animated in iTerm2.",
+  "version": "0.1.0",
+  "publisher": "aishwaryapalta27",
+  "license": "MIT",
+  "author": "Aishwarya Palta",
+  "repository": { "type": "git", "url": "https://github.com/aishwaryaPalta27/meme-companion.git" },
+  "engines": { "vscode": "^1.89.0", "node": ">=20" },
+  "categories": ["Other"],
+  "main": "./src/extension.js",
+  "bin": { "meme-companion": "./bin/meme-companion.js" },
+  "activationEvents": ["onStartupFinished", "onUri"],
+  "scripts": { "test": "node --test test/*.test.js", "package:vsix": "python3 scripts/package.py" },
+  "files": ["bin", "src", "scripts", "README.md", "LICENSE", "docs"],
+  "contributes": {
+    "commands": [
+      { "command": "memeCompanion.toggle", "title": "Meme Companion: Show / Hide" },
+      { "command": "memeCompanion.preview", "title": "Meme Companion: Preview a Reaction" },
+      { "command": "memeCompanion.import", "title": "Meme Companion: Import GIF for a Scenario" },
+      { "command": "memeCompanion.settings", "title": "Meme Companion: Settings" }
+    ],
+    "configuration": {
+      "title": "Meme Companion",
+      "properties": {
+        "memeCompanion.height": { "type": "number", "default": 110, "minimum": 40, "maximum": 260, "description": "Floating GIF height in pixels." },
+        "memeCompanion.opacity": { "type": "number", "default": 0.9, "minimum": 0.2, "maximum": 1 },
+        "memeCompanion.position": { "type": "string", "enum": ["cursor", "top"], "default": "cursor", "description": "Float near the cursor, or near the first visible line." },
+        "memeCompanion.longWaitSeconds": { "type": "number", "default": 60, "minimum": 5, "maximum": 3600 },
+        "memeCompanion.reactionSeconds": { "type": "number", "default": 7, "minimum": 2, "maximum": 30 },
+        "memeCompanion.workspaceOnly": { "type": "boolean", "default": true, "description": "React only to events from folders open in this window." }
+      }
+    }
+  }
+}
